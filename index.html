@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Guitar Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Include Boxicons for icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <h1>Virtual<span>Guitar</span>Pro</h1>
+                <p>Studio-quality acoustics in your browser</p>
+            </div>
+            <div class="top-controls">
+                <div class="chord-selector">
+                    <label for="chord-select">Tuning / Chord:</label>
+                    <select id="chord-select">
+                        <option value="standard">Standard (E A D G B E)</option>
+                        <option value="C">C Major</option>
+                        <option value="G">G Major</option>
+                        <option value="D">D Major</option>
+                        <option value="A">A Major</option>
+                        <option value="E">E Major</option>
+                        <option value="Am">A Minor</option>
+                        <option value="Em">E Minor</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="guitar-body">
+                <div class="sound-hole-bg"></div>
+                <div class="guitar-neck">
+                    <div class="fretboard">
+                        <div class="fret" style="left: 10%"></div>
+                        <div class="fret" style="left: 20%"></div>
+                        <div class="fret" style="left: 31%"></div>
+                        <div class="fret" style="left: 43%"></div>
+                        <div class="fret" style="left: 56%"></div>
+                        <div class="fret" style="left: 70%"></div>
+                        <div class="fret" style="left: 85%"></div>
+
+                        <div class="fret-marker single" style="left: 25.5%"></div>
+                        <div class="fret-marker single" style="left: 49.5%"></div>
+                        <div class="fret-marker single" style="left: 77.5%"></div>
+
+                        <!-- Bridge block representation at the far right -->
+                        <div class="bridge"></div>
+
+                        <div class="strings-container">
+                            <div class="string-wrapper" data-string-idx="0">
+                                <div class="string string-1"></div>
+                                <div class="string-label">E</div>
+                            </div>
+                            <div class="string-wrapper" data-string-idx="1">
+                                <div class="string string-2"></div>
+                                <div class="string-label">B</div>
+                            </div>
+                            <div class="string-wrapper" data-string-idx="2">
+                                <div class="string string-3"></div>
+                                <div class="string-label">G</div>
+                            </div>
+                            <div class="string-wrapper" data-string-idx="3">
+                                <div class="string string-4"></div>
+                                <div class="string-label">D</div>
+                            </div>
+                            <div class="string-wrapper" data-string-idx="4">
+                                <div class="string string-5"></div>
+                                <div class="string-label">A</div>
+                            </div>
+                            <div class="string-wrapper" data-string-idx="5">
+                                <div class="string string-6"></div>
+                                <div class="string-label">E</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="studio-rack">
+                <div class="rack-header">Studio Effects Rack</div>
+                <div class="controls-grid">
+                    <!-- Distortion (Overdrive) -->
+                    <div class="control-group parameter-group">
+                        <div class="toggle-switch">
+                            <label class="control-toggle">
+                                <input type="checkbox" id="distortion-toggle">
+                                <span class="slider round"></span>
+                                <span class="label-text">Overdrive</span>
+                            </label>
+                        </div>
+                        <div class="knob-container">
+                            <label for="distortion-amount">Gain</label>
+                            <input type="range" id="distortion-amount" min="10" max="1000" step="10" value="400">
+                        </div>
+                    </div>
+
+                    <!-- Chorus -->
+                    <div class="control-group parameter-group">
+                        <div class="toggle-switch">
+                            <label class="control-toggle">
+                                <input type="checkbox" id="chorus-toggle">
+                                <span class="slider round"></span>
+                                <span class="label-text">Chorus</span>
+                            </label>
+                        </div>
+                        <div class="knob-container">
+                            <label for="chorus-depth">Depth</label>
+                            <input type="range" id="chorus-depth" min="0.001" max="0.01" step="0.001" value="0.005">
+                        </div>
+                    </div>
+
+                    <!-- Delay -->
+                    <div class="control-group parameter-group">
+                        <div class="toggle-switch">
+                            <label class="control-toggle">
+                                <input type="checkbox" id="delay-toggle">
+                                <span class="slider round"></span>
+                                <span class="label-text">Delay</span>
+                            </label>
+                        </div>
+                        <div class="knob-container">
+                            <label for="delay-time">Time</label>
+                            <input type="range" id="delay-time" min="0.1" max="1.0" step="0.1" value="0.3">
+                        </div>
+                    </div>
+
+                    <!-- Reverb -->
+                    <div class="control-group">
+                        <div class="toggle-switch">
+                            <label class="control-toggle">
+                                <input type="checkbox" id="reverb-toggle">
+                                <span class="slider round"></span>
+                                <span class="label-text">Reverb (Hall)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Master & Record -->
+                    <div class="control-group master-group">
+                        <div class="volume-control">
+                            <i class='bx bx-volume-full'></i>
+                            <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.7">
+                        </div>
+                        <div class="record-controls">
+                            <button id="record-btn" class="btn-record"><i class='bx bx-radio-circle-marked'></i>
+                                Record</button>
+                            <a id="download-btn" class="btn-download hidden" download="guitar-recording.webm"><i
+                                    class='bx bxs-download'></i> Save</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div id="audio-overlay" class="overlay">
+            <div class="overlay-content">
+                <h2>Welcome to Virtual Guitar Pro</h2>
+                <p>Click below to initialize the high-fidelity audio engine.</p>
+                <button id="start-audio-btn" class="primary-btn">Enable Audio Engine</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
